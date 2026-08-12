@@ -1,0 +1,325 @@
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eliezer // IT & Software Engineering</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-border: #1f293d;
+      --accent-primary: #6366f1;
+      --accent-secondary: #06b6d4;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Modern Mesh Gradient Background */
+    .bg-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      background: 
+        radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.12) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .container {
+      display: block;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Header / Hero Section */
+    header {
+      margin-bottom: 4rem;
+      padding-top: 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent-secondary);
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      padding: 0.35rem 0.8rem;
+      border-radius: 99px;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 650px;
+    }
+
+    /* Layout Grids */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Card Styling (Glassmorphism Light) */
+    .card {
+      background: rgba(17, 24, 39, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+
+    .card-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* Canvas Wrapper for aspect ratio preservation */
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: 280px;
+    }
+
+    /* Interactive Filters */
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-filter {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      color: var(--text-muted);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-filter.active, .btn-filter:hover {
+      background: var(--accent-primary);
+      color: #fff;
+      border-color: var(--accent-primary);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--surface-border);
+      padding-top: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-family: var(--font-mono);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+
+  <main class="container">
+    <header>
+      <div class="badge">&gt;_ Estudante de TI & Desenvolvedor</div>
+      <h1>Olá, eu sou o <span>Eliezer</span>.</h1>
+      <p class="subtitle">
+        Desenvolvendo soluções modernas focadas em arquitetura sólida, desenvolvimento Web e análise de dados de performance.
+      </p>
+    </header>
+
+    <!-- Seção de Filtro das Métricas -->
+    <div class="filter-group">
+      <button class="btn-filter active" onclick="updateStack(event, 'all')">Tudo</button>
+      <button class="btn-filter" onclick="updateStack(event, 'front')">Front-end</button>
+      <button class="btn-filter" onclick="updateStack(event, 'back')">Back-end & Core</button>
+    </div>
+
+    <!-- Grid de Gráficos / Análise Visual -->
+    <div class="dashboard-grid">
+      
+      <!-- Gráfico 1: Radar de Competências -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Mapeamento de Stacks</h2>
+          <p class="card-subtitle">Nível de proficiência prática x teórica</p>
+        </div>
+        <div class="chart-container">
+          <canvas id="radarChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Gráfico 2: Distribuição de Foco em Projetos -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Distribuição do Aprendizado</h2>
+          <p class="card-subtitle">Volume de código e estudos por camada</p>
+        </div>
+        <div class="chart-container">
+          <canvas id="doughnutChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>
+      <p>// Eliezer — 2026. Desenvolvido com HTML, CSS puro e Chart.js</p>
+    </footer>
+  </main>
+
+  <script>
+    // Configuração Global do Chart.js para combinar com o Tema Dark
+    Chart.defaults.color = '#9ca3af';
+    Chart.defaults.font.family = "'JetBrains Mono', monospace";
+
+    // Dados das Linguagens e Ferramentas
+    const stackData = {
+      labels: ['JavaScript', 'TypeScript', 'HTML/CSS', 'Node.js', 'C# / .NET', 'SQL / BD'],
+      frontIndexes: [0, 1, 2],
+      backIndexes: [3, 4, 5],
+      proficientScore: [85, 70, 90, 75, 80, 70],
+      hoursSpent: [35, 20, 25, 20, 30, 15]
+    };
+
+    // 1. Radar Chart Configuration
+    const ctxRadar = document.getElementById('radarChart').getContext('2d');
+    const radarChart = new Chart(ctxRadar, {
+      type: 'radar',
+      data: {
+        labels: stackData.labels,
+        datasets: [{
+          label: 'Proficiência (%)',
+          data: stackData.proficientScore,
+          backgroundColor: 'rgba(99, 102, 241, 0.25)',
+          borderColor: '#6366f1',
+          pointBackgroundColor: '#06b6d4',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          r: {
+            angleLines: { color: '#1f293d' },
+            grid: { color: '#1f293d' },
+            pointLabels: { font: { size: 11 } },
+            ticks: { display: false, max: 100 }
+          }
+        },
+        plugins: {
+          legend: { display: false }
+        }
+      }
+    });
+
+    // 2. Doughnut Chart Configuration
+    const ctxDoughnut = document.getElementById('doughnutChart').getContext('2d');
+    const doughnutChart = new Chart(ctxDoughnut, {
+      type: 'doughnut',
+      data: {
+        labels: ['Front-end (JS/Web)', 'Back-end (C#/Node)', 'Banco de Dados'],
+        datasets: [{
+          data: [45, 40, 15],
+          backgroundColor: ['#06b6d4', '#6366f1', '#10b981'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { boxWidth: 12, padding: 15 }
+          }
+        },
+        cutout: '70%'
+      }
+    });
+
+    // Lógica de Filtro Interativo nos Gráficos
+    function updateStack(e, type) {
+      document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
+      if (e && e.target) {
+        e.target.classList.add('active');
+      }
+
+      if (type === 'all') {
+        radarChart.data.labels = stackData.labels;
+        radarChart.data.datasets[0].data = stackData.proficientScore;
+      } else if (type === 'front') {
+        radarChart.data.labels = stackData.frontIndexes.map(i => stackData.labels[i]);
+        radarChart.data.datasets[0].data = stackData.frontIndexes.map(i => stackData.proficientScore[i]);
+      } else if (type === 'back') {
+        radarChart.data.labels = stackData.backIndexes.map(i => stackData.labels[i]);
+        radarChart.data.datasets[0].data = stackData.backIndexes.map(i => stackData.proficientScore[i]);
+      }
+      radarChart.update();
+    }
+  </script>
+</body>
+</html>
