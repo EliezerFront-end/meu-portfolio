@@ -1,325 +1,194 @@
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eliezer // IT & Software Engineering</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>Eliezer Rodrigues | Desenvolvimento de Sistemas</title>
+  <meta name="description" content="Portfólio de Eliezer Rodrigues: projetos e formação em desenvolvimento de sistemas.">
+
+  <!-- Prévia exibida ao compartilhar o link (LinkedIn, WhatsApp) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://eliezerfront-end.github.io/meu-portfolio/">
+  <meta property="og:title" content="Eliezer Rodrigues | Desenvolvimento de Sistemas">
+  <meta property="og:description" content="Projetos, tecnologias e formação em desenvolvimento de sistemas.">
+  <meta property="og:image" content="https://eliezerfront-end.github.io/meu-portfolio/capa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #090d16;
-      --surface: #111827;
-      --surface-border: #1f293d;
-      --accent-primary: #6366f1;
-      --accent-secondary: #06b6d4;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --font-sans: 'Plus Jakarta Sans', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --fundo: #090d16;
+      --superficie: #111827;
+      --borda: #2a3650;
+      --destaque: #22c3dd;
+      --texto: #f3f4f6;
+      --texto-suave: #a9b1bf;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      font-family: var(--font-sans);
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
       line-height: 1.6;
-      overflow-x: hidden;
     }
 
-    /* Modern Mesh Gradient Background */
-    .bg-glow {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: -1;
-      background: 
-        radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.12) 0%, transparent 45%);
-      pointer-events: none;
-    }
+    a { color: var(--destaque); text-underline-offset: 4px; }
+    :focus-visible { outline: 3px solid var(--destaque); outline-offset: 3px; }
 
-    .container {
-      display: block;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem;
-    }
+    header, main, footer { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
 
-    /* Header / Hero Section */
-    header {
-      margin-bottom: 4rem;
-      padding-top: 2rem;
-    }
-
-    .badge {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--accent-secondary);
-      background: rgba(6, 182, 212, 0.1);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-      padding: 0.35rem 0.8rem;
-      border-radius: 99px;
-      margin-bottom: 1.5rem;
-    }
+    header { padding-top: 5rem; padding-bottom: 4rem; }
 
     h1 {
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-size: clamp(2.25rem, 7vw, 4rem);
       font-weight: 800;
       line-height: 1.1;
       letter-spacing: -0.03em;
-      margin-bottom: 1rem;
     }
 
-    h1 span {
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .area { margin-top: 0.75rem; font-size: 1.5rem; font-weight: 600; color: var(--destaque); }
 
-    p.subtitle {
-      font-size: 1.25rem;
-      color: var(--text-muted);
-      max-width: 650px;
-    }
-
-    /* Layout Grids */
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 3rem;
-    }
-
-    /* Card Styling (Glassmorphism Light) */
-    .card {
-      background: rgba(17, 24, 39, 0.7);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--surface-border);
-      border-radius: 16px;
-      padding: 1.75rem;
-      transition: transform 0.3s ease, border-color 0.3s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(99, 102, 241, 0.4);
-    }
-
-    .card-header {
-      margin-bottom: 1.5rem;
-    }
-
-    .card-title {
+    .resumo {
+      max-width: 38rem;
+      margin: 1rem 0 2rem;
       font-size: 1.2rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      color: var(--texto-suave);
     }
 
-    .card-subtitle {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-    }
+    .links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-    /* Canvas Wrapper for aspect ratio preservation */
-    .chart-container {
-      position: relative;
-      width: 100%;
-      height: 280px;
-    }
-
-    /* Interactive Filters */
-    .filter-group {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-filter {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      color: var(--text-muted);
-      padding: 0.5rem 1rem;
+    .botao {
+      padding: 0.65rem 1.25rem;
+      border: 1px solid var(--destaque);
       border-radius: 8px;
-      cursor: pointer;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      transition: all 0.2s ease;
+      font-weight: 600;
+      text-decoration: none;
     }
+    .botao.cheio { background: var(--destaque); color: var(--fundo); }
+    .botao:hover { background: var(--texto); border-color: var(--texto); color: var(--fundo); }
 
-    .btn-filter.active, .btn-filter:hover {
-      background: var(--accent-primary);
-      color: #fff;
-      border-color: var(--accent-primary);
+    section { padding: 2.5rem 0; border-top: 1px solid var(--borda); }
+    h2 { margin-bottom: 1.5rem; font-size: 1.6rem; line-height: 1.2; }
+    h3 { font-size: 1.15rem; line-height: 1.35; }
+
+    .projeto {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      align-items: center;
+      gap: 2rem;
     }
+    .projeto img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .projeto p { margin: 0.5rem 0 1rem; color: var(--texto-suave); }
 
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--surface-border);
-      padding-top: 2rem;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      font-family: var(--font-mono);
+    .linha {
+      display: grid;
+      grid-template-columns: 11rem 1fr;
+      gap: 0.25rem 2rem;
+    }
+    .linha + .linha { margin-top: 1.75rem; }
+    .linha p, .linha .data { color: var(--texto-suave); }
+
+    footer { padding-bottom: 3rem; color: var(--texto-suave); }
+
+    footer p { padding-top: 2rem; border-top: 1px solid var(--borda); }
+
+    @media (max-width: 700px) {
+      header { padding-top: 3rem; padding-bottom: 3rem; }
+      .projeto, .linha { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
-  <div class="bg-glow"></div>
-
-  <main class="container">
-    <header>
-      <div class="badge">&gt;_ Estudante de TI & Desenvolvedor</div>
-      <h1>Olá, eu sou o <span>Eliezer</span>.</h1>
-      <p class="subtitle">
-        Desenvolvendo soluções modernas focadas em arquitetura sólida, desenvolvimento Web e análise de dados de performance.
-      </p>
-    </header>
-
-    <!-- Seção de Filtro das Métricas -->
-    <div class="filter-group">
-      <button class="btn-filter active" onclick="updateStack(event, 'all')">Tudo</button>
-      <button class="btn-filter" onclick="updateStack(event, 'front')">Front-end</button>
-      <button class="btn-filter" onclick="updateStack(event, 'back')">Back-end & Core</button>
+  <header>
+    <h1>Eliezer Rodrigues</h1>
+    <p class="area">Desenvolvimento de sistemas</p>
+    <p class="resumo">
+      Sou formado em Análise e Desenvolvimento de Sistemas e curso Engenharia de Software.
+      Busco estágio na área de desenvolvimento.
+    </p>
+    <div class="links">
+      <a class="botao cheio" href="https://www.linkedin.com/in/eliezersoftware/">Falar comigo no LinkedIn</a>
+      <a class="botao" href="https://github.com/EliezerFront-end">Ver GitHub</a>
     </div>
+  </header>
 
-    <!-- Grid de Gráficos / Análise Visual -->
-    <div class="dashboard-grid">
-      
-      <!-- Gráfico 1: Radar de Competências -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Mapeamento de Stacks</h2>
-          <p class="card-subtitle">Nível de proficiência prática x teórica</p>
+  <main>
+    <section>
+      <h2>Projeto</h2>
+      <article class="projeto">
+        <img src="loja.png" width="2400" height="1254" alt="Loja virtual aberta no computador e no celular, com lista de produtos">
+        <div>
+          <h3>Interface de loja virtual</h3>
+          <p>
+            Catálogo com busca e filtros, carrinho salvo no navegador e cálculo de frete.
+            Projeto de estudo em HTML, CSS e JavaScript, com pedido simulado.
+          </p>
+          <a href="https://github.com/EliezerFront-end/E-commerce">Ver código da loja</a>
         </div>
-        <div class="chart-container">
-          <canvas id="radarChart"></canvas>
+      </article>
+    </section>
+
+    <section>
+      <h2>Tecnologias</h2>
+      <div class="linha">
+        <h3>Front-end</h3>
+        <p>HTML, CSS, JavaScript, TypeScript</p>
+      </div>
+      <div class="linha">
+        <h3>Back-end</h3>
+        <p>C#, .NET, Node.js, Java, Python</p>
+      </div>
+      <div class="linha">
+        <h3>Dados</h3>
+        <p>SQL, Power BI, Excel</p>
+      </div>
+      <div class="linha">
+        <h3>Versionamento</h3>
+        <p>Git e GitHub</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Formação</h2>
+      <div class="linha">
+        <span class="data">2025 a 2029 (previsão)</span>
+        <div>
+          <h3>Bacharelado em Engenharia de Software</h3>
+          <p>Gran Faculdade</p>
         </div>
       </div>
-
-      <!-- Gráfico 2: Distribuição de Foco em Projetos -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Distribuição do Aprendizado</h2>
-          <p class="card-subtitle">Volume de código e estudos por camada</p>
-        </div>
-        <div class="chart-container">
-          <canvas id="doughnutChart"></canvas>
+      <div class="linha">
+        <span class="data">2022 a 2025</span>
+        <div>
+          <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
+          <p>Universidade Santa Cecília</p>
         </div>
       </div>
+    </section>
 
-    </div>
-
-    <footer>
-      <p>// Eliezer — 2026. Desenvolvido com HTML, CSS puro e Chart.js</p>
-    </footer>
+    <section>
+      <h2>Experiência</h2>
+      <div class="linha">
+        <span class="data">dez. 2024 a dez. 2026</span>
+        <div>
+          <h3>Auxiliar técnico, Petcom</h3>
+          <p>
+            Instalação, configuração e manutenção de redes para prefeituras e câmaras municipais.
+            Diagnóstico de falhas em equipamentos de rede e videomonitoramento,
+            atendimento de chamados e documentação.
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <script>
-    // Configuração Global do Chart.js para combinar com o Tema Dark
-    Chart.defaults.color = '#9ca3af';
-    Chart.defaults.font.family = "'JetBrains Mono', monospace";
-
-    // Dados das Linguagens e Ferramentas
-    const stackData = {
-      labels: ['JavaScript', 'TypeScript', 'HTML/CSS', 'Node.js', 'C# / .NET', 'SQL / BD'],
-      frontIndexes: [0, 1, 2],
-      backIndexes: [3, 4, 5],
-      proficientScore: [85, 70, 90, 75, 80, 70],
-      hoursSpent: [35, 20, 25, 20, 30, 15]
-    };
-
-    // 1. Radar Chart Configuration
-    const ctxRadar = document.getElementById('radarChart').getContext('2d');
-    const radarChart = new Chart(ctxRadar, {
-      type: 'radar',
-      data: {
-        labels: stackData.labels,
-        datasets: [{
-          label: 'Proficiência (%)',
-          data: stackData.proficientScore,
-          backgroundColor: 'rgba(99, 102, 241, 0.25)',
-          borderColor: '#6366f1',
-          pointBackgroundColor: '#06b6d4',
-          borderWidth: 2
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          r: {
-            angleLines: { color: '#1f293d' },
-            grid: { color: '#1f293d' },
-            pointLabels: { font: { size: 11 } },
-            ticks: { display: false, max: 100 }
-          }
-        },
-        plugins: {
-          legend: { display: false }
-        }
-      }
-    });
-
-    // 2. Doughnut Chart Configuration
-    const ctxDoughnut = document.getElementById('doughnutChart').getContext('2d');
-    const doughnutChart = new Chart(ctxDoughnut, {
-      type: 'doughnut',
-      data: {
-        labels: ['Front-end (JS/Web)', 'Back-end (C#/Node)', 'Banco de Dados'],
-        datasets: [{
-          data: [45, 40, 15],
-          backgroundColor: ['#06b6d4', '#6366f1', '#10b981'],
-          borderWidth: 0
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            position: 'bottom',
-            labels: { boxWidth: 12, padding: 15 }
-          }
-        },
-        cutout: '70%'
-      }
-    });
-
-    // Lógica de Filtro Interativo nos Gráficos
-    function updateStack(e, type) {
-      document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
-      if (e && e.target) {
-        e.target.classList.add('active');
-      }
-
-      if (type === 'all') {
-        radarChart.data.labels = stackData.labels;
-        radarChart.data.datasets[0].data = stackData.proficientScore;
-      } else if (type === 'front') {
-        radarChart.data.labels = stackData.frontIndexes.map(i => stackData.labels[i]);
-        radarChart.data.datasets[0].data = stackData.frontIndexes.map(i => stackData.proficientScore[i]);
-      } else if (type === 'back') {
-        radarChart.data.labels = stackData.backIndexes.map(i => stackData.labels[i]);
-        radarChart.data.datasets[0].data = stackData.backIndexes.map(i => stackData.proficientScore[i]);
-      }
-      radarChart.update();
-    }
-  </script>
+  <footer><p>Praia Grande, São Paulo</p></footer>
 </body>
 </html>
